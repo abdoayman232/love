@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Faten 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Beautiful deep romantic gradient */
+            background: #0f0c29;
+            background: -webkit-linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            perspective: 1000px;
+            /* For 3D card effect */
+        }
+
+        /* Canvas for background star particles */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism card */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 4rem 6rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, box-shadow 0.5s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .container:hover {
+            box-shadow: 0 15px 45px 0 rgba(255, 105, 180, 0.15);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 7rem;
+            margin-bottom: 1rem;
+            /* Shimmering text gradient */
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 0px 30px rgba(255, 154, 158, 0.4);
+            opacity: 0;
+            animation: fadeInDown 2s ease forwards 0.5s;
+            cursor: default;
+        }
+
+        p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            opacity: 0;
+            color: #d1c4e9;
+            animation: fadeInUp 2s ease forwards 1.5s;
+            cursor: default;
+        }
+
+        .heart {
+            color: #ff6b6b;
+            display: inline-block;
+            animation: pulse 1.5s ease infinite;
+            text-shadow: 0px 0px 10px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px) translateZ(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) translateZ(30px);
+                /* Extrude slightly in 3D */
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) translateZ(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) translateZ(20px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Interactive floating hearts generated via JS */
+        .cursor-heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 24px;
+            animation: floatUp 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 3;
+            color: #ff9a9e;
+            text-shadow: 0 0 10px rgba(255, 154, 158, 0.8);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(-15deg);
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translateY(-80px) scale(1.2) rotate(15deg);
+            }
+
+            100% {
+                transform: translateY(-150px) scale(0.8) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Funny Dodging Button Styles */
+        .question-box {
+            margin-top: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards 2.5s;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-group {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+            color: #d11a2a;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 154, 158, 0.8);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 3;
+            /* Fast transition for smooth but quick dodging */
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .container {
+                padding: 2.5rem 1.5rem;
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 4.5rem;
+            }
+
+            p {
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+
+            .question-box {
+                margin-top: 1.5rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            .btn-group {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="container" id="card">
+        <h1>Faten</h1>
+        <p>You are the magic in my world <span class="heart">❤</span></p>
+
+        <!-- Funny Dodging Question Box -->
+        <div class="question-box" id="questionBox">
+            <div class="question-text">Do you love me too?</div>
+            <div class="btn-group">
+                <button class="btn btn-yes" id="btnYes">YES</button>
+                <button class="btn btn-no" id="btnNo">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 3D Parallax Tilt Effect on the Glassmorphism Card
+        const card = document.getElementById('card');
+
+        document.addEventListener('mousemove', (e) => {
+            // Calculate mouse position relative to center of screen
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+
+            // Apply 3D rotation based on mouse position
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Smooth reset when mouse leaves
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = `transform 0.5s ease`;
+            setTimeout(() => {
+                card.style.transition = `transform 0.1s ease-out`;
+            }, 500);
+        });
+
+        // 2. Beautiful Particle System (Soft glowing stars)
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+                this.baseAlpha = Math.random() * 0.5 + 0.1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.baseAlpha})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'white';
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+
+                // Twinkling effect
+                this.baseAlpha += (Math.random() * 0.02 - 0.01);
+                if (this.baseAlpha > 0.6) this.baseAlpha = 0.6;
+                if (this.baseAlpha < 0.1) this.baseAlpha = 0.1;
+
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 10000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 1.5) + 0.5;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 0.3) - 0.15;
+                let directionY = (Math.random() * 0.3) - 0.15;
+                let color = 'white';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            initParticles();
+        });
+
+        // 3. Interactive Floating Hearts on Click
+        document.addEventListener('click', (e) => {
+            // Create a burst of a few hearts
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createHeart(e.pageX + (Math.random() * 40 - 20), e.pageY + (Math.random() * 40 - 20));
+                }, i * 100);
+            }
+        });
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('cursor-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = (x - 12) + 'px'; // center the heart
+            heart.style.top = (y - 12) + 'px';
+
+            // Randomize color slightly for variety
+            const colors = ['#ff9a9e', '#fecfef', '#ff6b6b', '#f8a5c2'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        // 4. Autonomous hearts floating up occasionally
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = window.innerHeight + 20; // start slightly below screen
+            createHeart(x, y);
+        }, 1500);
+
+        // 5. Funny Dodging "NO" Button Logic
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const questionBox = document.getElementById('questionBox');
+
+        // Prevent the dodging button from triggering the document click event (which spawns a heart)
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        const moveBtnNo = (e) => {
+            if (e.type === 'touchstart') {
+                e.preventDefault(); // Prevent touch tap from registering
+            }
+
+            // Change position to absolute so it breaks out of the normal flow and can move anywhere
+            btnNo.style.position = 'absolute';
+
+            // Calculate a random offset to move the button away from the cursor
+            // Scale the distance down slightly for smaller screens
+            const maxDistance = window.innerWidth < 600 ? 120 : 200;
+            const minDistance = window.innerWidth < 600 ? 60 : 80;
+
+            let randomX = (Math.random() * maxDistance * 2) - maxDistance;
+            let randomY = (Math.random() * maxDistance * 2) - maxDistance;
+
+            // Ensure it moves far enough away
+            if (Math.abs(randomX) < minDistance) randomX += Math.sign(randomX) * minDistance || minDistance;
+            if (Math.abs(randomY) < minDistance) randomY += Math.sign(randomY) * minDistance || minDistance;
+
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        };
+
+        btnNo.addEventListener('mouseover', moveBtnNo);
+        btnNo.addEventListener('touchstart', moveBtnNo, { passive: false });
+
+        btnYes.addEventListener('click', (e) => {
+            e.stopPropagation(); // Don't spawn a single heart
+
+            // Replace the question box content
+            questionBox.innerHTML = `
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff9a9e; text-shadow: 0 0 20px rgba(255, 154, 158, 0.6); margin-bottom: 0.5rem; animation: fadeInUp 0.5s ease forwards;">I knew it! 🥰</h2>
+                <div style="font-size: 1.1rem; color: #d1c4e9; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.5s;">(You owe me a kiss now)</div>
+            `;
+
+            // Huge celebratory burst of hearts!
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    // Random positions around the center
+                    const x = window.innerWidth / 2 + (Math.random() * 600 - 300);
+                    const y = window.innerHeight / 2 + (Math.random() * 600 - 300);
+                    createHeart(x, y);
+                }, i * 40); // Stagger the appearance
+            }
+        });
+
+    </script>
+</body>
+
+</html>
